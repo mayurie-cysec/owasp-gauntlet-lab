@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block body %}
+<h3>Scoreboard</h3>
+<p>Captured <b>{{ done }}</b> / {{ total }} flags.</p>
+{% if msg %}<div class="alert alert-info">{{ msg }}</div>{% endif %}
+<form method="post" class="mb-3">
+  <div class="input-group">
+    <input class="form-control" name="flag" placeholder="FLAG{...}">
+    <button class="btn btn-primary">Submit flag</button>
+  </div>
+</form>
+<div class="card p-3 mb-3">
+  <table class="table table-dark table-sm mb-0">
+    <thead><tr><th>Challenge</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for n in names %}
+      <tr><td>{{ n }}</td>
+      <td>{% if n in captured %}<span class="text-success">✔ captured</span>{% else %}<span class="text-secondary">— pending</span>{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% if complete %}
+<div class="alert alert-success">
+  <b>All flags captured.</b> Retrieve your walkthrough decryption key:
+  <form method="post" action="/scoreboard/unlock" class="mt-2">
+    <button class="btn btn-success btn-sm">Reveal walkthrough key</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

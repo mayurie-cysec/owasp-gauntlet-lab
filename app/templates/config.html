@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block body %}
+<h3>Import Runner Config</h3>
+<p class="text-secondary">Paste a YAML runner configuration.</p>
+<form method="post" class="mb-3">
+  <textarea class="form-control mb-2" name="config" rows="5" placeholder="runners:&#10;  - name: build-1&#10;    cpus: 4"></textarea>
+  <button class="btn btn-primary">Load config</button>
+</form>
+{% if result %}<div class="card p-3"><pre style="white-space:pre-wrap">{{ result }}</pre></div>{% endif %}
+{% endblock %}

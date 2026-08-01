@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body %}
+<h3>Network Diagnostics</h3>
+<p class="text-secondary">Ping a host from the runner network.</p>
+<form method="post" class="mb-3">
+  <div class="input-group">
+    <input class="form-control" name="host" placeholder="10.0.0.5" value="{{ host }}">
+    <button class="btn btn-primary">Ping</button>
+  </div>
+</form>
+{% if output %}<div class="card p-3"><pre style="white-space:pre-wrap">{{ output }}</pre></div>{% endif %}
+{% endblock %}

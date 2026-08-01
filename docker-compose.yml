@@ -1,0 +1,14 @@
+# The OWASP Gauntlet -- NimbusOps vulnerable lab.
+#
+# SAFETY: the port is bound to 127.0.0.1 ONLY. This app is deliberately
+# exploitable (RCE included). Never expose it to a network you don't fully
+# control. Keep it on localhost or an isolated lab VLAN.
+
+services:
+  nimbusops:
+    build: .
+    container_name: owasp-gauntlet
+    # 127.0.0.1 binding = reachable only from the host machine.
+    ports:
+      - "127.0.0.1:5000:5000"
+    restart: "no"

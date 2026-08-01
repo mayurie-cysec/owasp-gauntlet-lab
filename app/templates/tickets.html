@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block body %}
+<h3>Support Tickets</h3>
+<form method="post" class="mb-3">
+  <textarea class="form-control mb-2" name="body" rows="3" placeholder="Describe your issue..."></textarea>
+  <button class="btn btn-primary">Submit ticket</button>
+</form>
+{% for t in tickets %}
+  <div class="card p-3 mb-2">
+    <div class="text-secondary small">{{ t.author }} · {{ t.created }}</div>
+    <div>{{ t.body|safe }}</div>
+  </div>
+{% endfor %}
+{% endblock %}

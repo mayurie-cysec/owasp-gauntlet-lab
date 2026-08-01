@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block body %}
+<h3>Import Preferences</h3>
+<p class="text-secondary">Paste a base64-encoded preferences blob exported from another workspace.</p>
+<form method="post" class="mb-3">
+  <textarea class="form-control mb-2" name="prefs" rows="4"></textarea>
+  <button class="btn btn-primary">Import</button>
+</form>
+{% if result %}<div class="card p-3"><pre style="white-space:pre-wrap">{{ result }}</pre></div>{% endif %}
+{% endblock %}

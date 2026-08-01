@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block body %}
+<h3>Notification Composer</h3>
+<p class="text-secondary">Preview a notification template. Supports variables.</p>
+<form method="post" class="mb-3">
+  <textarea class="form-control mb-2" name="template" rows="4">{{ tpl }}</textarea>
+  <button class="btn btn-primary">Preview</button>
+</form>
+{% if rendered is not none %}<div class="card p-3"><b>Preview:</b><div>{{ rendered|safe }}</div></div>{% endif %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block body %}
+<h3>Welcome back, {{ user.user }}</h3>
+<p class="text-secondary">Role: {{ user.role }}</p>
+{% if auth_flag %}<div class="alert alert-success"><b>Flag:</b> {{ auth_flag }}</div>{% endif %}
+<div class="row g-3">
+  <div class="col-md-6"><div class="card p-3">
+    <h5>Notifications</h5>
+    <p class="text-secondary">Preview a notification template before broadcast.</p>
+    <a class="btn btn-outline-light btn-sm" href="/notify/preview">Open composer</a>
+  </div></div>
+  <div class="col-md-6"><div class="card p-3">
+    <h5>Preferences</h5>
+    <p class="text-secondary">Import/export your saved preferences.</p>
+    <a class="btn btn-outline-light btn-sm" href="/prefs/import">Import prefs</a>
+  </div></div>
+  <div class="col-md-6"><div class="card p-3">
+    <h5>Cluster config</h5>
+    <p class="text-secondary">Import a YAML runner config.</p>
+    <a class="btn btn-outline-light btn-sm" href="/config/import">Import config</a>
+  </div></div>
+  <div class="col-md-6"><div class="card p-3">
+    <h5>Profile API</h5>
+    <p class="text-secondary">Programmatic access at <code>/api/user/&lt;id&gt;</code>.</p>
+  </div></div>
+</div>
+{% endblock %}

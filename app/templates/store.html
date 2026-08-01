@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block body %}
+<h3>Store</h3>
+<p>Wallet balance: <b>{{ wallet }}</b> credits</p>
+{% if msg %}<div class="alert alert-info">{{ msg }}</div>{% endif %}
+<div class="row g-3">
+  <div class="col-md-6"><div class="card p-3">
+    <h5>Buy credits</h5>
+    <form method="post">
+      <input type="hidden" name="action" value="topup">
+      <div class="input-group mb-2">
+        <span class="input-group-text">Qty</span>
+        <input class="form-control" name="qty" value="1">
+        <span class="input-group-text">× 5 cr</span>
+      </div>
+      <button class="btn btn-outline-light w-100">Add to cart</button>
+    </form>
+  </div></div>
+  <div class="col-md-6"><div class="card p-3">
+    <h5>Premium Threat Report</h5>
+    <p class="text-secondary">Price: 1,000,000 credits</p>
+    <form method="post">
+      <input type="hidden" name="action" value="buy_premium">
+      <button class="btn btn-primary w-100">Purchase</button>
+    </form>
+  </div></div>
+</div>
+{% endblock %}

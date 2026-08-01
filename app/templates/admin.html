@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block body %}
+<h3>Admin Console</h3>
+<div class="alert alert-success"><b>Flag:</b> {{ flag }}</div>
+<div class="list-group">
+  <a class="list-group-item list-group-item-action bg-dark text-light" href="/admin/fetch">Webhook / Avatar Fetch Tester</a>
+  <a class="list-group-item list-group-item-action bg-dark text-light" href="/admin/diagnostics">Network Diagnostics</a>
+  <a class="list-group-item list-group-item-action bg-dark text-light" href="/admin/audit">Audit Log</a>
+</div>
+{% endblock %}

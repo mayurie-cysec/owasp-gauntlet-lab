@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+data/lab.db
+data/flags/
+data/backup/
+app/flag_hashes.py
+walkthrough/walkthrough.md

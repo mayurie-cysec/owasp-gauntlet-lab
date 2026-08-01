@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body %}
+<h3>Webhook / Avatar Fetch Tester</h3>
+<p class="text-secondary">Validate an outbound webhook or fetch a remote avatar.</p>
+<form method="post" class="mb-3">
+  <div class="input-group">
+    <input class="form-control" name="url" placeholder="https://example.com/avatar.png" value="{{ target }}">
+    <button class="btn btn-primary">Fetch</button>
+  </div>
+</form>
+{% if body is not none %}<div class="card p-3"><pre style="white-space:pre-wrap">{{ body }}</pre></div>{% endif %}
+{% endblock %}

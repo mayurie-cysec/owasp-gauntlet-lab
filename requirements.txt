@@ -1,0 +1,18 @@
+# NimbusOps lab dependencies.
+#
+# NOTE: this is a DELIBERATELY VULNERABLE training app. Several of these pins
+# are intentionally older/permissive to model A03:2025 Software Supply Chain
+# Failures / A06:2021 Vulnerable & Outdated Components. Do not copy into a real
+# project. (The YAML deserialization sink at /config/import relies on the
+# unsafe loader that these ecosystems have historically shipped.)
+#
+# Known CVE themes represented by this stack (for the lab narrative):
+#   - PyYAML  : unsafe full/unsafe_load object instantiation (CVE-2020-14343)
+#   - PyJWT   : algorithm-confusion / 'none' acceptance patterns (CVE-2022-29217)
+#
+Flask==3.1.3
+Werkzeug==3.1.7
+PyJWT==2.7.0
+requests==2.33.1
+PyYAML==6.0.3
+pycryptodome==3.23.0

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block body %}
+<script>window.SESSION_FLAG = "{{ session_secret }}"; function report(x){fetch("/report?c="+encodeURIComponent(x));}</script>
+<h3>Audit Log</h3>
+<p class="text-secondary">Recent recorded events.</p>
+<div class="card p-3">
+{% for r in rows %}
+  <div class="border-bottom border-secondary py-1"><span class="text-secondary small">{{ r.ts }}</span> — {{ r.line|safe }}</div>
+{% else %}
+  <div class="text-secondary">No events recorded.</div>
+{% endfor %}
+</div>
+{% endblock %}

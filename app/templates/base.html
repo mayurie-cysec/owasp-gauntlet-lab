@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NimbusOps{% block title %}{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/[email protected]/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background:#0d1117; color:#c9d1d9; }
+    .navbar { background:#161b22 !important; border-bottom:1px solid #30363d; }
+    .card { background:#161b22; border:1px solid #30363d; }
+    .form-control, .form-control:focus { background:#0d1117; color:#c9d1d9; border-color:#30363d; }
+    a { color:#58a6ff; }
+    code, pre { color:#7ee787; }
+    .brand { font-weight:700; letter-spacing:.5px; }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand brand" href="/">◇ NimbusOps</a>
+    <div>
+      <a class="btn btn-sm btn-outline-light" href="/dashboard">Dashboard</a>
+      <a class="btn btn-sm btn-outline-light" href="/store">Store</a>
+      <a class="btn btn-sm btn-outline-light" href="/tickets">Tickets</a>
+      <a class="btn btn-sm btn-outline-light" href="/scoreboard">Scoreboard</a>
+      {% if user %}
+        <span class="text-secondary ms-2">{{ user.user }} ({{ user.role }})</span>
+        <a class="btn btn-sm btn-danger" href="/logout">Logout</a>
+      {% else %}
+        <a class="btn btn-sm btn-primary" href="/login">Login</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+<div class="container py-4">
+  {% block body %}{% endblock %}
+</div>
+</body>
+</html>
