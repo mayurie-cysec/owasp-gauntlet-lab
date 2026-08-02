@@ -19,7 +19,7 @@ import sys
 import hashlib
 import argparse
 
-from Crypto.Cipher import AES  # pycryptodome
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM  # AES-256-GCM
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ENC  = os.path.join(HERE, "walkthrough.enc")
@@ -52,10 +52,9 @@ def main():
         sys.exit(1)
 
     blob = open(ENC, "rb").read()
-    nonce, tag, ct = blob[:16], blob[16:32], blob[32:]
-    cipher = AES.new(key, AES.MODE_GCM, nonce=nonce)
+    nonce, ct = blob[:12], blob[12:]        # 12-byte nonce + (body + tag)
     try:
-        pt = cipher.decrypt_and_verify(ct, tag)
+        pt = AESGCM(key).decrypt(nonce, ct, None)
     except Exception:
         print("[-] Decryption/authentication failed.")
         print("    The key is wrong -> you have not captured every flag yet,")

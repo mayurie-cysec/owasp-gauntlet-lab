@@ -25,7 +25,7 @@ import hashlib
 import secrets
 import sqlite3
 
-from Crypto.Cipher import AES  # pycryptodome
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM  # AES-256-GCM
 
 BASE     = os.path.dirname(os.path.abspath(__file__))
 DATA     = os.path.join(BASE, "data")
@@ -319,10 +319,10 @@ plaintext = build_walkthrough().encode()
 # key = sha256 of all flag VALUES sorted+joined (matches the /scoreboard/unlock
 # derivation exactly, so the hacker can only decrypt after capturing them all).
 key = hashlib.sha256("".join(sorted(FLAGS.values())).encode()).digest()
-cipher = AES.new(key, AES.MODE_GCM)
-ct, tag = cipher.encrypt_and_digest(plaintext)
+nonce = os.urandom(12)                      # 96-bit GCM nonce
+ct = AESGCM(key).encrypt(nonce, plaintext, None)   # tag is appended to ct
 with open(os.path.join(WT, "walkthrough.enc"), "wb") as f:
-    f.write(cipher.nonce + tag + ct)      # 16 + 16 + body
+    f.write(nonce + ct)                     # 12-byte nonce + (body + 16-byte tag)
 
 # also drop a copy of the SHA-256 fingerprint so integrity can be checked
 with open(os.path.join(WT, "walkthrough.sha256"), "w") as f:
