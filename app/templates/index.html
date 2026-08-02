@@ -1,19 +1,34 @@
 {% extends "base.html" %}
 {% block body %}
-<div class="p-4 mb-4 rounded" style="background:#161b22;border:1px solid #30363d">
-  <h1 class="brand">NimbusOps Cloud Console</h1>
-  <p class="lead text-secondary">Ship faster. Monitor everything. Sleep at night.</p>
-  <p>Internal DevOps platform for the Nimbus engineering org. Deploy pipelines,
-     manage runners, review threat reports, and page on-call — all in one place.</p>
-  {% if not user %}<a class="btn btn-primary" href="/login">Sign in</a>{% endif %}
-  <hr>
-  <p class="text-secondary mb-0">This is an <b>authorized security-training range</b>.
-     Your goal: find every flag and submit them on the
-     <a href="/scoreboard">Scoreboard</a>. No hints are provided.</p>
+<section class="hero">
+  <h1>NimbusOps Cloud Console</h1>
+  <p class="lead">Ship faster. Monitor everything. Sleep at night.</p>
+  <p>Internal DevOps platform for the Nimbus engineering org — deploy pipelines,
+     manage runners, review threat reports, and page on-call, all in one place.</p>
+  <div class="hero-cta">
+    {% if not user %}<a class="btn btn-primary" href="/login">Sign in</a>{% endif %}
+    <a class="btn btn-ghost" href="/scoreboard">Open scoreboard</a>
+  </div>
+</section>
+
+<div class="notice">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+  <div>This is an <b>authorized security-training range.</b> Your objective is to find
+    every flag and submit it on the <a href="/scoreboard">Scoreboard</a>. No hints are provided.</div>
 </div>
+
 <div class="row g-3">
-  <div class="col-md-4"><div class="card p-3"><h5>Deployments</h5><p class="text-secondary">CI/CD pipeline status &amp; runner health.</p></div></div>
-  <div class="col-md-4"><div class="card p-3"><h5>Threat Reports</h5><p class="text-secondary">Premium intel available in the <a href="/store">Store</a>.</p></div></div>
-  <div class="col-md-4"><div class="card p-3"><h5>Support</h5><p class="text-secondary">Open a ticket with the platform team.</p></div></div>
+  <div class="col-md-4"><div class="card svc-card p-3">
+    <h5><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17V7l8-4 8 4v10l-8 4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg>Deployments</h5>
+    <p class="text-secondary mb-0">CI/CD pipeline status &amp; runner health across every environment.</p>
+  </div></div>
+  <div class="col-md-4"><div class="card svc-card p-3">
+    <h5><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg>Threat Reports</h5>
+    <p class="text-secondary mb-0">Premium intelligence feeds available in the <a href="/store">Store</a>.</p>
+  </div></div>
+  <div class="col-md-4"><div class="card svc-card p-3">
+    <h5><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 4 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 2 2 0 0 0 0-4z"/></svg>Support</h5>
+    <p class="text-secondary mb-0">Open a <a href="/tickets">ticket</a> with the platform team.</p>
+  </div></div>
 </div>
 {% endblock %}

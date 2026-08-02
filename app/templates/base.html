@@ -4,37 +4,133 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NimbusOps{% block title %}{% endblock %}</title>
-  <link href="https://cdn.jsdelivr.net/npm/[email protected]/dist/css/bootstrap.min.css" rel="stylesheet">
-  <style>
-    body { background:#0d1117; color:#c9d1d9; }
-    .navbar { background:#161b22 !important; border-bottom:1px solid #30363d; }
-    .card { background:#161b22; border:1px solid #30363d; }
-    .form-control, .form-control:focus { background:#0d1117; color:#c9d1d9; border-color:#30363d; }
-    a { color:#58a6ff; }
-    code, pre { color:#7ee787; }
-    .brand { font-weight:700; letter-spacing:.5px; }
-  </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='nimbus.css') }}">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark">
-  <div class="container">
-    <a class="navbar-brand brand" href="/">◇ NimbusOps</a>
-    <div>
-      <a class="btn btn-sm btn-outline-light" href="/dashboard">Dashboard</a>
-      <a class="btn btn-sm btn-outline-light" href="/store">Store</a>
-      <a class="btn btn-sm btn-outline-light" href="/tickets">Tickets</a>
-      <a class="btn btn-sm btn-outline-light" href="/scoreboard">Scoreboard</a>
+<div class="app">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn nav-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <a class="brand" href="/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 17a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.6A4.5 4.5 0 1 1 18 17H6z"/></svg>
+        <span>NimbusOps</span><span class="brand-sub">Cloud Console</span>
+      </a>
+      <span class="env-chip"><span class="dot"></span>prod&nbsp;<small>·&nbsp;us-east-1</small></span>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input placeholder="Search resources, services, docs…">
+      </div>
+      <button class="icon-btn" aria-label="Notifications">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        <span class="badge-dot"></span>
+      </button>
       {% if user %}
-        <span class="text-secondary ms-2">{{ user.user }} ({{ user.role }})</span>
-        <a class="btn btn-sm btn-danger" href="/logout">Logout</a>
+        <div class="user-chip">
+          <span class="avatar">{{ user.user[0]|upper }}</span>
+          <span class="user-meta"><b>{{ user.user }}</b><small>{{ user.role }}</small></span>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="/logout">Sign out</a>
       {% else %}
-        <a class="btn btn-sm btn-primary" href="/login">Login</a>
+        <a class="btn btn-primary btn-sm" href="/login">Sign in</a>
       {% endif %}
     </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="nav-group">
+        <div class="nav-label">Overview</div>
+        <a class="nav-item {% if request.path == '/' %}is-active{% endif %}" href="/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Overview</a>
+        <a class="nav-item {% if request.path == '/dashboard' %}is-active{% endif %}" href="/dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 0 1 18 0"/><path d="M12 12l4-2"/></svg>
+          Dashboard</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Platform</div>
+        <a class="nav-item {% if request.path == '/notify/preview' %}is-active{% endif %}" href="/notify/preview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/></svg>
+          Notifications</a>
+        <a class="nav-item {% if request.path == '/config/import' %}is-active{% endif %}" href="/config/import">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="7" rx="1"/><rect x="3" y="13" width="18" height="7" rx="1"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
+          Cluster config</a>
+        <a class="nav-item {% if request.path == '/prefs/import' %}is-active{% endif %}" href="/prefs/import">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="8" cy="18" r="2" fill="currentColor" stroke="none"/></svg>
+          Preferences</a>
+        <a class="nav-item {% if request.path == '/search' %}is-active{% endif %}" href="/search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          Search</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Services</div>
+        <a class="nav-item {% if request.path == '/store' %}is-active{% endif %}" href="/store">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1-4h16l1 4"/><path d="M4 9v10h16V9"/><path d="M9 13h6"/></svg>
+          Store</a>
+        <a class="nav-item {% if request.path == '/tickets' %}is-active{% endif %}" href="/tickets">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 4 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 2 2 0 0 0 0-4z"/></svg>
+          Support tickets</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Security</div>
+        <a class="nav-item {% if request.path == '/scoreboard' %}is-active{% endif %}" href="/scoreboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+          Scoreboard</a>
+      </div>
+
+      {% if user and user.role == 'admin' %}
+      <div class="nav-group">
+        <div class="nav-label">Admin</div>
+        <a class="nav-item {% if request.path == '/admin' %}is-active{% endif %}" href="/admin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg>
+          Admin console</a>
+        <a class="nav-item {% if request.path == '/admin/diagnostics' %}is-active{% endif %}" href="/admin/diagnostics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg>
+          Network diagnostics</a>
+        <a class="nav-item {% if request.path == '/admin/fetch' %}is-active{% endif %}" href="/admin/fetch">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+          Webhook fetch</a>
+        <a class="nav-item {% if request.path == '/admin/audit' %}is-active{% endif %}" href="/admin/audit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+          Audit log</a>
+      </div>
+      {% endif %}
+
+      <div class="sidebar-status">
+        <div class="st-title">System status</div>
+        <div class="st-row">API gateway <span class="dot ok"></span></div>
+        <div class="st-row">CI/CD runners <span class="dot ok"></span></div>
+        <div class="st-row">Vault <span class="dot warn"></span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <nav class="crumbs">
+        <a href="/">Console</a><span class="sep">›</span>
+        <span class="crumb-current">{{ request.path }}</span>
+      </nav>
+      <div class="page">
+        {% block body %}{% endblock %}
+      </div>
+      <footer class="foot">
+        <span>© 2026 NimbusOps, Inc. — Internal DevOps Platform</span>
+        <span class="badges">
+          <span class="pill">SOC 2 Type II</span>
+          <span class="pill">ISO 27001</span>
+          <span class="pill">Region: us-east-1</span>
+          <span class="pill">v3.8.2</span>
+        </span>
+      </footer>
+    </main>
   </div>
-</nav>
-<div class="container py-4">
-  {% block body %}{% endblock %}
 </div>
 </body>
 </html>
